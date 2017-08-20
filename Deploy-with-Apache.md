@@ -123,6 +123,8 @@ Place it in `/etc/apache2/sites-available/novask.conf`. You may need some change
 </VirtualHost>
 ```
 
+**Important note:** you really want to run this through SSL and add password authentication. Most search plugins will yield illegal content, which may lead to legal issues. Novask also allows to download the torrent files without actually going through the source search engine's website, which may infringe their terms of service. Use at your own risk.
+
 ### Enable site
 
 Make sure WSGI is enabled:
