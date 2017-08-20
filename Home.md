@@ -1,0 +1,1 @@
+This is Novask's wiki. Pick a page from the navigation bar on the right.
