@@ -1,10 +1,25 @@
-# Install Novask
+### Table of Contents
+
+1. [Install Novask](#install-novask)
+1. [Install dependencies](#install-dependencies)
+   1. [Database](#database)
+   1. [Apache WSGI module](#apache-wsgi-module)
+1. [Create instance path](#create-instance-path)
+1. [Create configuration file](#create-configuration-file)
+1. [Download search plugins](#download-search-plugins)
+1. [Create WSGI script](#create-wsgi-script)
+1. [Create database](#create-database)
+1. [Set up Apache](#set-up-apache)
+   1. [Site configuration file](#site-configuration-file)
+   1. [Enable site](#enable-site)
+
+## Install Novask
 
 ```sh
 sudo pip3 install https://github.com/Depaulicious/Novask/archive/master.zip
 ```
 
-# Install dependencies
+## Install dependencies
 
 ### Database
 
@@ -26,7 +41,7 @@ Python2:
 sudo apt install libapache2-mod-wsgi
 ```
 
-# Create instance path
+## Create instance path
 
 The instance path is a directory in which configuration and search engines are stored.
 
@@ -38,7 +53,7 @@ mkdir -p /var/novask/instance
 
 Make sure everything inside this directory is readable by the web server user (usually `www-data`).
 
-# Create configuration file
+## Create configuration file
 
 Configuration file should be placed at `[instance_path]/novask.cfg`. Store your database access info there:
 
@@ -48,7 +63,7 @@ SQLALCHEMY_DATABASE_URI="dialect+driver://username:password@host:port/database"
 
 Read [this](http://docs.sqlalchemy.org/en/latest/core/engines.html#database-urls) to learn how to properly format the database URI. Default is `sqlite:////tmp/test.db` and should be used for testing only.
 
-# Download search plugins
+## Download search plugins
 
 Search plugins must be placed in `[instance_path]/engines`. See [Download search plugins](https://github.com/Depaulicious/Novask/blob/master/README.md#download-search-plugins).
 
@@ -56,7 +71,7 @@ If you want to store them elsewhere, add `ENGINES_DIR=/your/path` to the configu
 
 Make sure plugins are readable by the web server user.
 
-# Create WSGI script
+## Create WSGI script
 
 WSGI script instructs the web server on how to load the application. This is an example. You need to update it with the desired instance path.
 
@@ -74,7 +89,7 @@ sudo mkdir /var/www/novask
 sudo editor /var/www/novask/novask.wsgi
 ```
 
-# Create database
+## Create database
 
 You need to specify the instance path so that the database configuration is loaded correctly and you don't create a testing database.
 
@@ -83,7 +98,7 @@ export NOVASK_INSTANCE_PATH="[instance_path]"
 python3 -c "from novask.database import db; db.create_all()"
 ```
 
-# Set up Apache
+## Set up Apache
 
 ### Site configuration file
 
